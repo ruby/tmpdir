@@ -27,7 +27,7 @@ class Dir
       unless dir
         next if !(dir = ENV[name] rescue next) or dir.empty?
       end
-      dir = File.expand_path(dir)
+      dir = File.expand_path(dir) rescue next
       stat = File.stat(dir) rescue next
       case
       when !stat.directory?
